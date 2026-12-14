@@ -1,0 +1,8 @@
+.env
+*.credentials
+aws-credentials
+*.log
+*.key
+*.pem
+
+/aws-output/

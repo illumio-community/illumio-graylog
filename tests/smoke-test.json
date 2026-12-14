@@ -1,0 +1,58 @@
+{
+  "data_dir": "/var/lib/vector",
+  "sources": {
+    "probe": {
+      "type": "stdin",
+      "decoding": {
+        "codec": "json"
+      }
+    }
+  },
+  "transforms": {
+    "illumio_gelf": {
+      "type": "remap",
+      "inputs": [
+        "probe"
+      ],
+      "file": "illumio-to-gelf.vrl"
+    }
+  },
+  "sinks": {
+    "graylog": {
+      "type": "http",
+      "inputs": [
+        "illumio_gelf"
+      ],
+      "uri": "http://graylog:12202/gelf",
+      "method": "post",
+      "compression": "none",
+      "encoding": {
+        "codec": "json"
+      },
+      "framing": {
+        "method": "newline_delimited"
+      },
+      "batch": {
+        "max_events": 100,
+        "max_bytes": 65536,
+        "timeout_secs": 1
+      },
+      "request": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "healthcheck": {
+        "enabled": false
+      },
+      "acknowledgements": {
+        "enabled": false
+      },
+      "buffer": {
+        "type": "memory",
+        "max_events": 100,
+        "when_full": "block"
+      }
+    }
+  }
+}

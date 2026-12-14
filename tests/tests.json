@@ -1,0 +1,279 @@
+{
+  "tests": [
+    {
+      "name": "flow_pd_0",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":0,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":0,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(.timestamp == 1792206000.125) &&\n(.host == \"pce.example.test\") &&\n(._illumio_log_type == \"flow\") &&\n(._illumio_src_ip == \"192.0.2.10\") &&\n(._illumio_dst_port == 443) &&\n(._illumio_policy_decision == \"allowed\") &&\n(._illumio_src_label_loc == \"Tokyo Office\") &&\n(._illumio_dst_label_app == \"Web Server\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_pd_1",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":1,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=1/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":1,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=1/test.jsonl.gz\") &&\n(.timestamp == 1792206000.125) &&\n(.host == \"pce.example.test\") &&\n(._illumio_log_type == \"flow\") &&\n(._illumio_src_ip == \"192.0.2.10\") &&\n(._illumio_dst_port == 443) &&\n(._illumio_policy_decision == \"potentially_blocked\") &&\n(._illumio_src_label_loc == \"Tokyo Office\") &&\n(._illumio_dst_label_app == \"Web Server\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_pd_2",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":2,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=2/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":2,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=2/test.jsonl.gz\") &&\n(.timestamp == 1792206000.125) &&\n(.host == \"pce.example.test\") &&\n(._illumio_log_type == \"flow\") &&\n(._illumio_src_ip == \"192.0.2.10\") &&\n(._illumio_dst_port == 443) &&\n(._illumio_policy_decision == \"blocked\") &&\n(._illumio_src_label_loc == \"Tokyo Office\") &&\n(._illumio_dst_label_app == \"Web Server\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_pd_3",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":3,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=3/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":3,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=3/test.jsonl.gz\") &&\n(.timestamp == 1792206000.125) &&\n(.host == \"pce.example.test\") &&\n(._illumio_log_type == \"flow\") &&\n(._illumio_src_ip == \"192.0.2.10\") &&\n(._illumio_dst_port == 443) &&\n(._illumio_policy_decision == \"unknown\") &&\n(._illumio_src_label_loc == \"Tokyo Office\") &&\n(._illumio_dst_label_app == \"Web Server\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "audit_failure",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"pce_fqdn\":\"pce.example.test\",\"event_type\":\"agent.update\",\"status\":\"failure\",\"severity\":\"err\",\"created_by\":{\"agent\":{\"hostname\":\"node.example.test\"}},\"notifications\":[{\"notification_type\":\"agent.policy_deploy_failed\"}],\"version\":2,\"test_text\":\"監査ログ試験\"}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/auditable/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"event_type\\\":\\\"agent.update\\\",\\\"status\\\":\\\"failure\\\",\\\"severity\\\":\\\"err\\\",\\\"created_by\\\":{\\\"agent\\\":{\\\"hostname\\\":\\\"node.example.test\\\"}},\\\"notifications\\\":[{\\\"notification_type\\\":\\\"agent.policy_deploy_failed\\\"}],\\\"version\\\":2,\\\"test_text\\\":\\\"監査ログ試験\\\"}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/auditable/test.jsonl.gz\") &&\n(.timestamp == 1792206000.125) &&\n(.host == \"pce.example.test\") &&\n(.level == 3) &&\n(._illumio_log_type == \"audit\") &&\n(._illumio_event_type == \"agent.update\") &&\n(._illumio_status == \"failure\") &&\n(._illumio_actor_hostname == \"node.example.test\") &&\n(._illumio_test_text == \"監査ログ試験\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "audit_ven_actor",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"pce_fqdn\":\"pce.example.test\",\"event_type\":\"agent.update\",\"status\":\"failure\",\"severity\":\"err\",\"created_by\":{\"ven\":{\"hostname\":\"ven.example.test\"}},\"notifications\":[{\"notification_type\":\"agent.policy_deploy_failed\"}],\"version\":2,\"test_text\":\"監査ログ試験\"}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/auditable/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"event_type\\\":\\\"agent.update\\\",\\\"status\\\":\\\"failure\\\",\\\"severity\\\":\\\"err\\\",\\\"created_by\\\":{\\\"ven\\\":{\\\"hostname\\\":\\\"ven.example.test\\\"}},\\\"notifications\\\":[{\\\"notification_type\\\":\\\"agent.policy_deploy_failed\\\"}],\\\"version\\\":2,\\\"test_text\\\":\\\"監査ログ試験\\\"}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/auditable/test.jsonl.gz\") &&\n(._illumio_actor_hostname == \"ven.example.test\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid_json",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{broken",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{broken\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(.host == \"illumio\") &&\n(.level == 3) &&\n(.short_message == \"Illumio S3 JSON parse error\") &&\n(exists(._illumio_parse_error))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "json_array",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "[1,2,3]",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"[1,2,3]\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(.host == \"illumio\") &&\n(.level == 3) &&\n(._illumio_parse_error == \"Expected a JSON object\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid_timestamp",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"broken\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":0,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"broken\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":0,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(._illumio_timestamp == \"broken\") &&\n(exists(._illumio_timestamp_error)) &&\n(is_float(.timestamp))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missing_pd",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"count\":9,\"pce_fqdn\":\"pce.example.test\",\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"count\\\":9,\\\"pce_fqdn\\\":\\\"pce.example.test\\\",\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(._illumio_policy_decision == \"unrecognized\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missing_hostname",
+      "inputs": [
+        {
+          "insert_at": "illumio_gelf",
+          "type": "log",
+          "log_fields": {
+            "message": "{\"timestamp\":\"2026-10-17T03:00:00.125Z\",\"src_ip\":\"192.0.2.10\",\"dst_ip\":\"198.51.100.20\",\"dst_port\":443,\"proto\":6,\"pd\":0,\"count\":9,\"src_labels\":{\"env\":\"Production\",\"loc\":\"Tokyo Office\"},\"dst_labels\":{\"app\":\"Web Server\",\"role\":\"R-Web\"},\"version\":4}",
+            "bucket": "example-illumio-logs",
+            "object": "pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "extract_from": "illumio_gelf",
+          "conditions": [
+            {
+              "type": "vrl",
+              "source": "(.version == \"1.1\") &&\n(._product == \"illumio\") &&\n(.full_message == \"{\\\"timestamp\\\":\\\"2026-10-17T03:00:00.125Z\\\",\\\"src_ip\\\":\\\"192.0.2.10\\\",\\\"dst_ip\\\":\\\"198.51.100.20\\\",\\\"dst_port\\\":443,\\\"proto\\\":6,\\\"pd\\\":0,\\\"count\\\":9,\\\"src_labels\\\":{\\\"env\\\":\\\"Production\\\",\\\"loc\\\":\\\"Tokyo Office\\\"},\\\"dst_labels\\\":{\\\"app\\\":\\\"Web Server\\\",\\\"role\\\":\\\"R-Web\\\"},\\\"version\\\":4}\") &&\n(._s3_bucket == \"example-illumio-logs\") &&\n(._s3_key == \"pce.example.test/org_id=12345/summaries/pd=0/test.jsonl.gz\") &&\n(.host == \"illumio\")"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
