@@ -18,6 +18,7 @@ sources:
       poll_secs: 20
       visibility_timeout_secs: 900
       delete_message: true
+      delete_failed_message: false
 
 transforms:
   illumio_gelf:

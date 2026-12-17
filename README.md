@@ -95,6 +95,8 @@ aws sqs set-queue-attributes --queue-url $QueueUrl --attributes file://aws-outpu
 
 Configure S3 to notify the queue, then verify the saved configuration:
 
+> **Important:** Run the following command only against a **new, dedicated Illumio export bucket with no existing event notifications**. `put-bucket-notification-configuration` replaces the bucket's entire notification configuration; it does not add a destination to the existing configuration.
+
 ```powershell
 Start-Sleep -Seconds 15
 aws s3api put-bucket-notification-configuration --bucket $Bucket --expected-bucket-owner $Account --notification-configuration file://aws-output/s3-notification.json --region $Region --no-cli-pager

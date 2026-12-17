@@ -95,6 +95,8 @@ aws sqs set-queue-attributes --queue-url $QueueUrl --attributes file://aws-outpu
 
 S3から作成したキューへ通知するよう設定し、設定結果を確認します。
 
+> **重要：** 以下のコマンドは、**既存のイベント通知がない、新規のIllumioエクスポート専用バケット**に対してのみ実行してください。`put-bucket-notification-configuration`はバケットの通知設定全体を置き換えます。既存の設定に通知先を追加する操作ではありません。
+
 ```powershell
 Start-Sleep -Seconds 15
 aws s3api put-bucket-notification-configuration --bucket $Bucket --expected-bucket-owner $Account --notification-configuration file://aws-output/s3-notification.json --region $Region --no-cli-pager
