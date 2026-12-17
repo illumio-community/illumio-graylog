@@ -1,0 +1,52 @@
+name: illumio-graylog
+
+services:
+  vector:
+    image: timberio/vector:0.59.0-debian
+    restart: unless-stopped
+    user: "0:0"
+    working_dir: /etc/vector
+    command: ["--config", "/etc/vector/vector.yaml"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1.0
+    stop_grace_period: 60s
+    environment:
+      VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
+      AWS_REGION: ${AWS_REGION:?Set AWS_REGION in .env}
+      SQS_QUEUE_URL: ${SQS_QUEUE_URL:?Set SQS_QUEUE_URL in .env}
+      AWS_EC2_METADATA_DISABLED: "true"
+    volumes:
+      - type: bind
+        source: .
+        target: /etc/vector
+        read_only: true
+        bind:
+          create_host_path: false
+          selinux: z
+      - type: bind
+        source: ${AWS_CREDENTIALS_FILE:?Set AWS_CREDENTIALS_FILE in .env}
+        target: /run/secrets/aws-credentials
+        read_only: true
+        bind:
+          create_host_path: false
+          selinux: z
+      - vector_data:/var/lib/vector
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [graylog]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  graylog:
+    external: true
+    name: ${GRAYLOG_DOCKER_NETWORK:-graylog_default}
+
+volumes:
+  vector_data:

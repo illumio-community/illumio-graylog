@@ -1,0 +1,7 @@
+{
+  "VisibilityTimeout": "900",
+  "MessageRetentionPeriod": "1209600",
+  "ReceiveMessageWaitTimeSeconds": "20",
+  "SqsManagedSseEnabled": "true",
+  "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:111122223333:graylog-illumio-dlq\",\"maxReceiveCount\":\"5\"}"
+}

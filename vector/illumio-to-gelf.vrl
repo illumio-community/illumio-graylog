@@ -1,0 +1,106 @@
+# S3's bytes decoder supplies one original JSONL line in .message.
+# Preserve the original record, and prefix extracted fields to avoid collisions.
+raw = to_string(.message) ?? ""
+bucket = to_string(.bucket) ?? ""
+object_key = to_string(.object) ?? ""
+record, parse_error = parse_json(raw)
+
+. = {
+  "version": "1.1",
+  "host": "illumio",
+  "short_message": "Illumio S3 log",
+  "full_message": raw,
+  "timestamp": to_float(now()),
+  "level": 6,
+  "_product": "illumio",
+  "_collector": "vector",
+  "_s3_bucket": bucket,
+  "_s3_key": object_key
+}
+
+if contains(object_key, "/auditable/") {
+  ._illumio_log_type = "audit"
+} else if contains(object_key, "/summaries/") {
+  ._illumio_log_type = "flow"
+} else {
+  ._illumio_log_type = "other"
+}
+
+if parse_error != null || !is_object(record) {
+  # Keep malformed records searchable instead of silently discarding them.
+  .short_message = "Illumio S3 JSON parse error"
+  .level = 3
+  if parse_error != null {
+    ._illumio_parse_error = parse_error
+  } else {
+    ._illumio_parse_error = "Expected a JSON object"
+  }
+} else {
+  data = object!(record)
+  if is_string(data.pce_fqdn) && data.pce_fqdn != "" {
+    .host = string!(data.pce_fqdn)
+  }
+
+  for_each(data) -> |key, value| {
+    field = "_illumio_" + replace(key, r'[^A-Za-z0-9_]', "_")
+    if is_string(value) || is_integer(value) || is_float(value) {
+      . = set!(., [field], value)
+    } else if is_boolean(value) {
+      . = set!(., [field], to_string!(value))
+    }
+  }
+
+  # Labels become fields such as illumio_src_label_env in Graylog.
+  if is_object(data.src_labels) {
+    for_each(object!(data.src_labels)) -> |key, value| {
+      field = "_illumio_src_label_" + replace(key, r'[^A-Za-z0-9_]', "_")
+      . = set!(., [field], to_string(value) ?? encode_json(value))
+    }
+  }
+  if is_object(data.dst_labels) {
+    for_each(object!(data.dst_labels)) -> |key, value| {
+      field = "_illumio_dst_label_" + replace(key, r'[^A-Za-z0-9_]', "_")
+      . = set!(., [field], to_string(value) ?? encode_json(value))
+    }
+  }
+
+  # Use the original event time. Preserve its text in illumio_timestamp as well.
+  if is_string(data.timestamp) {
+    event_time, time_error = parse_timestamp(string!(data.timestamp), format: "%+")
+    if time_error == null {
+      .timestamp = to_float(event_time)
+    } else {
+      ._illumio_timestamp_error = time_error
+    }
+  }
+
+  if exists(data.src_ip) && exists(data.dst_ip) {
+    decision = "unrecognized"
+    pd = -1
+    if data.pd != null { pd = to_int(data.pd) ?? -1 }
+    if pd == 0 { decision = "allowed" }
+    else if pd == 1 { decision = "potentially_blocked" }
+    else if pd == 2 { decision = "blocked" }
+    else if pd == 3 { decision = "unknown" }
+    ._illumio_policy_decision = decision
+    .short_message = "Illumio flow " + (to_string(data.src_ip) ?? "?") + " -> " +
+      (to_string(data.dst_ip) ?? "?") + ":" + (to_string(data.dst_port) ?? "?") +
+      " [" + decision + "]"
+  } else if exists(data.event_type) {
+    .short_message = "Illumio event " + (to_string(data.event_type) ?? "?") +
+      " [" + (to_string(data.status) ?? "unknown") + "]"
+    actor_hostname = to_string(data.created_by.agent.hostname) ?? ""
+    if actor_hostname == "" {
+      actor_hostname = to_string(data.created_by.ven.hostname) ?? ""
+    }
+    if actor_hostname != "" { ._illumio_actor_hostname = actor_hostname }
+    severity = downcase(to_string(data.severity) ?? "")
+    if severity == "emerg" { .level = 0 }
+    else if severity == "alert" { .level = 1 }
+    else if severity == "crit" || severity == "critical" { .level = 2 }
+    else if severity == "err" || severity == "error" { .level = 3 }
+    else if severity == "warning" || severity == "warn" { .level = 4 }
+    else if severity == "notice" { .level = 5 }
+    else if severity == "debug" { .level = 7 }
+  }
+}

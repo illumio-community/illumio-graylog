@@ -1,0 +1,57 @@
+data_dir: /var/lib/vector
+
+sources:
+  illumio_s3:
+    type: aws_s3
+    region: ${AWS_REGION}
+    compression: gzip
+    auth:
+      credentials_file: /run/secrets/aws-credentials
+      profile: default
+    framing:
+      method: newline_delimited
+    decoding:
+      codec: bytes
+    sqs:
+      queue_url: ${SQS_QUEUE_URL}
+      client_concurrency: 1
+      poll_secs: 20
+      visibility_timeout_secs: 900
+      delete_message: true
+      delete_failed_message: false
+
+transforms:
+  illumio_gelf:
+    type: remap
+    inputs: [illumio_s3]
+    file: illumio-to-gelf.vrl
+
+sinks:
+  graylog:
+    type: http
+    inputs: [illumio_gelf]
+    uri: http://graylog:12202/gelf
+    method: post
+    compression: none
+    encoding:
+      codec: json
+    framing:
+      method: newline_delimited
+    batch:
+      max_events: 100
+      max_bytes: 65536
+      timeout_secs: 1
+    request:
+      headers:
+        Content-Type: application/json
+    # GELF accepts POST, not the HTTP sink's HEAD healthcheck.
+    healthcheck:
+      enabled: false
+    acknowledgements:
+      enabled: true
+    # Keep acknowledgements tied to HTTP delivery so rejected notifications
+    # remain in SQS for redelivery and the queue's dead-letter policy.
+    buffer:
+      type: memory
+      max_events: 500
+      when_full: block

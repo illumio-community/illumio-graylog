@@ -1,0 +1,1 @@
+{"message":"{\"event_type\":\"collector.test\",\"status\":\"success\",\"severity\":\"info\",\"test_marker\":\"ILLUMIO_GELF_SMOKE_TEST\",\"pce_fqdn\":\"illumio-collector-test\"}","bucket":"local-smoke-test","object":"pce.example.test/org_id=12345/auditable/manual-test.jsonl.gz"}

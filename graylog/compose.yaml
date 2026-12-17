@@ -1,0 +1,80 @@
+name: graylog
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  mongodb:
+    image: ${MONGODB_IMAGE:-mongo:7.0}
+    command: ["mongod", "--wiredTigerCacheSizeGB", "1"]
+    restart: unless-stopped
+    logging: *logging
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  datanode:
+    image: ${DATANODE_IMAGE:-graylog/graylog-datanode:7.2.0}
+    hostname: datanode
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      GRAYLOG_DATANODE_NODE_ID_FILE: /var/lib/graylog-datanode/node-id
+      GRAYLOG_DATANODE_PASSWORD_SECRET: ${GRAYLOG_PASSWORD_SECRET:?Set this value in .env}
+      GRAYLOG_DATANODE_MONGODB_URI: mongodb://mongodb:27017/graylog
+      GRAYLOG_DATANODE_OPENSEARCH_HEAP: 4g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - datanode_data:/var/lib/graylog-datanode
+
+  graylog:
+    image: ${GRAYLOG_IMAGE:-graylog/graylog:7.2.0}
+    hostname: graylog
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      datanode:
+        condition: service_started
+    environment:
+      GRAYLOG_NODE_ID_FILE: /usr/share/graylog/data/data/node-id
+      GRAYLOG_PASSWORD_SECRET: ${GRAYLOG_PASSWORD_SECRET:?Set this value in .env}
+      GRAYLOG_ROOT_PASSWORD_SHA2: ${GRAYLOG_ROOT_PASSWORD_SHA2:?Set this value in .env}
+      GRAYLOG_HTTP_BIND_ADDRESS: 0.0.0.0:9000
+      GRAYLOG_HTTP_EXTERNAL_URI: http://localhost:9000/
+      GRAYLOG_MONGODB_URI: mongodb://mongodb:27017/graylog
+      GRAYLOG_SERVER_JAVA_OPTS: -Xms2g -Xmx2g -server -XX:+UseG1GC -XX:-OmitStackTraceInFastThrow
+      GRAYLOG_MESSAGE_JOURNAL_MAX_SIZE: 5gb
+    ports:
+      - "127.0.0.1:9000:9000/tcp"
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - graylog_data:/usr/share/graylog/data
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  datanode_data:
+  graylog_data:
