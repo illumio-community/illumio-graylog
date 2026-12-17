@@ -49,7 +49,9 @@ sinks:
       enabled: false
     acknowledgements:
       enabled: true
+    # Keep acknowledgements tied to HTTP delivery so rejected notifications
+    # remain in SQS for redelivery and the queue's dead-letter policy.
     buffer:
-      type: disk
-      max_size: 1073741824
+      type: memory
+      max_events: 500
       when_full: block
